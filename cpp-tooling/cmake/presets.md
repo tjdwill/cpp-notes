@@ -112,18 +112,18 @@ So, let's say your project used some CMake variable, Foo, whose value is a semi-
     "version": 10,
     "configurePresets": [
         {
-            "name": " base_preset_1,
+            "name": "base_preset_1",
             "cacheVariables": {
-                "Foo": $env{base_preset_1_Foo}
+                "Foo": "$env{base_preset_1_Foo}"
             },
             "environment": {
                 "base_preset_1_Foo": "1"
             }
         },
         {
-            "name": " base_preset_2,
+            "name": "base_preset_2",
             "cacheVariables": {
-                "Foo": $env{base_preset_2_Foo}
+                "Foo": "$env{base_preset_2_Foo}"
             },
             "environment": {
                 "base_preset_2_Foo": "2"
@@ -157,16 +157,18 @@ This tip is Windows-specific. Sometimes, a given project may warrant the specifi
 
 The solution to this problem is to use the `toolset` sub-field of a `configurePresets` array element object. This field specifies information that is ultimately passed to the `cmake` program via its `-T` argument, defining the [CMAKE_GENERATOR_TOOLSET](https://cmake.org/cmake/help/latest/variable/CMAKE_GENERATOR_TOOLSET.html#variable:CMAKE_GENERATOR_TOOLSET) variable. As an example, let's specify that we are using the Visual C++ 14.44 toolset, the final version released for Visual Studio 2022:
 
-```json
+```jsonc
 {
-    ...
-    {
-        ...
-        "toolset": {
-            "value": "14.44",
-            "stategy": "external"
+    // ...
+    "configurePresets": [
+        {
+           // ...
+            "toolset": {
+                "value": "14.44",
+                "stategy": "external"
+            }
         }
-    }
+    ]
 }
 ```
 
