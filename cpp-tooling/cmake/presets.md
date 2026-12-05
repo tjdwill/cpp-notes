@@ -19,9 +19,9 @@ Here are some example files:
   "version": 10,
   "configurePresets": [
     {
-      "name": "default",
+      "name": "ninja-build",
+      "hidden": true,
       "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build",
       "cacheVariables": {
         "CMAKE_EXPORT_COMPILE_COMMANDS": {
           "type": "BOOL",
@@ -32,7 +32,7 @@ Here are some example files:
     {
       "$comment": "A vcpkg-specific preset.",
       "name": "vcpkg",
-      "inherits": "default",
+      "hidden": true,
       "cacheVariables": {
         "CMAKE_TOOLCHAIN_FILE": {
           "type": "PATH",
@@ -50,7 +50,7 @@ Here are some example files:
   "configurePresets": [
     {
       "name": "debug",
-      "inherits": "default",
+      "inherits": "ninja-build",
       "binaryDir": "${sourceDir}/build_Debug",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": {
